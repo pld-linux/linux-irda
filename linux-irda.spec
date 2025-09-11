@@ -10,10 +10,6 @@
 exit 1
 %endif
 
-%if %{without userspace}
-# nothing to be placed to debuginfo package
-%define		_enable_debug_packages	0
-%endif
 Summary:	Legacy IrDA subsystem and drivers for Linux
 Summary(pl.UTF-8):	Dawny podsystem i sterowniki IrDA dla Linuksa
 Name:		linux-irda%{?_pld_builder:%{?with_kernel:-kernel}}%{_alt_kernel}
@@ -21,7 +17,7 @@ Version:	6.6
 %define	gitref	3222395bd9f7cce03a3704ba82d17d89787a518e
 %define	snap	20250611
 %define	baserel	0.%{snap}
-%define	rel	1
+%define	rel	2
 Release:	%{baserel}.%{rel}%{?_pld_builder:%{?with_kernel:@%{_kernel_ver_str}}}
 License:	GPL v2
 Group:		Base/Kernel
@@ -31,6 +27,9 @@ URL:		https://github.com/cschramm/irda
 BuildRequires:	rpmbuild(macros) >= 1.701
 %{?with_kernel:%{expand:%buildrequires_kernel kernel%%{_alt_kernel}-module-build >= 3:6.6}}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
+
+# nothing to be placed to debuginfo package
+%define		_enable_debug_packages	0
 
 %description
 The IrDA subsystem was moved to staging in Linux 4.14 and removed in 4.17
